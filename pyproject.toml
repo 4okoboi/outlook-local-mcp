@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "outlook-local-mcp"
+version = "0.1.0"
+description = "Local-only stdio MCP server for searching Microsoft Outlook emails with defense-in-depth security."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0,<2.0.0",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+outlook-local-mcp = "outlook_local_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/outlook_local_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
